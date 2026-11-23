@@ -25,7 +25,7 @@ window.RIXOBYTE_TRANSLATIONS = {
     selected: "Geselecteerd werk",
     projectsTitle: "Projecten gemaakt door Rixobyte.",
     projectsText:
-      "Een rijschool, een sleepdienst, een aannemer en een schoonmaakbedrijf. Elk met een eigen uitstraling.",
+      "Van een garage tot een rijschool en een sleepdienst. Elk bedrijf met een eigen uitstraling.",
     projectCarousel: "Projecten, horizontaal scrollbaar",
     projectPrevious: "Vorige projecten",
     projectNext: "Volgende projecten",
@@ -52,6 +52,10 @@ window.RIXOBYTE_TRANSLATIONS = {
     akaarenoTag: "Bedrijfswebsite",
     akaarenoDesc:
       "Een rustige presentatie van diensten en bedrijfsinformatie, met ruimte voor het vakmanschap.",
+    arexgarageLink: "Bekijk Arex Garage (opent in nieuw tabblad)",
+    arexgarageCat: "Automotive",
+    arexgarageTag: "Bedrijfswebsite",
+    arexgarageDesc: "Een eigen online uitstraling voor Arex Garage.",
     glansoraAlt: "Voorbeeld van de website Glansora",
     glansoraLink: "Bekijk Glansora (opent in nieuw tabblad)",
     glansoraCat: "Schoonmaak",
@@ -282,7 +286,7 @@ window.RIXOBYTE_TRANSLATIONS = {
     selected: "Selected work",
     projectsTitle: "Projects made by Rixobyte.",
     projectsText:
-      "A driving school, a towing service, a contractor and a cleaning company. Each with its own identity.",
+      "From a garage to a driving school and a towing service. Each business with its own identity.",
     projectCarousel: "Projects, horizontally scrollable",
     projectPrevious: "Previous projects",
     projectNext: "Next projects",
@@ -308,6 +312,10 @@ window.RIXOBYTE_TRANSLATIONS = {
     akaarenoTag: "Business website",
     akaarenoDesc:
       "A considered presentation of services and company information, with room for the craftsmanship.",
+    arexgarageLink: "View Arex Garage (opens in a new tab)",
+    arexgarageCat: "Automotive",
+    arexgarageTag: "Business website",
+    arexgarageDesc: "A distinctive online presence for Arex Garage.",
     glansoraAlt: "Preview of the Glansora website",
     glansoraLink: "Visit Glansora (opens in a new tab)",
     glansoraCat: "Cleaning services",
