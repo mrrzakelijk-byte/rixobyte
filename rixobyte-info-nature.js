@@ -1,43 +1,38 @@
-/* Ambient details for the About page. No scroll listeners or UI changes. */
+/* Real landscape footage from Pexels. See NATURE-CREDITS.md. */
 (() => {
-  "use strict";
-  if (document.body.dataset.page !== "info" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const areas = document.querySelectorAll(".info-hero,.about-grid,.info-vision,.info-details,.privacy-section");
-  let seed=4107;
-  const random=()=>{ seed=(seed*1664525+1013904223)>>>0;return seed/4294967296; };
-  const visibleLayers = new WeakMap();
-  const observer = "IntersectionObserver" in window
-    ? new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          const layer = visibleLayers.get(entry.target);
-          if (layer) layer.classList.toggle("ambient-active", entry.isIntersecting);
-        }
-      }, { rootMargin: "160px 0px 160px 0px" })
-    : null;
-  const compact = window.matchMedia("(max-width: 700px)").matches;
-  for (const section of areas) {
-    const layer=document.createElement("div");
-    layer.className="info-nature-leaves";
-    layer.setAttribute("aria-hidden","true");
-    const frag=document.createDocumentFragment();
-    for(let i=0;i<(compact?5:8);i++){
-      const leaf=document.createElement("span");
-      leaf.className="info-nature-leaf";
-      leaf.style.setProperty("--info-x",(random()*96).toFixed(2)+"%");
-      leaf.style.setProperty("--info-size",(4+random()*7).toFixed(1)+"px");
-      leaf.style.setProperty("--info-time",(22+random()*20).toFixed(1)+"s");
-      leaf.style.setProperty("--info-delay",(-random()*44).toFixed(1)+"s");
-      leaf.style.setProperty("--info-color",random()>.5?"#b39365":"#718d69");
-      frag.appendChild(leaf);
-    }
-    layer.appendChild(frag);
-    section.prepend(layer);
-    if (observer) {
-      visibleLayers.set(section, layer);
-      observer.observe(section);
-    } else {
-      layer.classList.add("ambient-active");
-    }
-  }
+ 'use strict';
+ if(document.querySelector('.real-wallpaper'))return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const saveData=!!navigator.connection?.saveData;
+ const sections=[['home','.hero','forest'],['home','.projects','lake'],['home','.services','hills'],['home','.process','stream'],['home','.agreements','coast'],['home','.maker','forest'],['home','.faq','river'],['home','.contact','lake'],['home','.site-footer','hills'],['info','.info-hero','hills'],['info','.about-grid','lake'],['info','.info-vision','forest'],['info','.info-details','stream'],['info','.privacy-section','river']];
+ const footage={coast:'11330076/11330076-hd_1280_720_30fps.mp4',stream:'40458254/17287992_1280_720_60fps.mp4',river:'38758839/16467651_1280_720_25fps.mp4',lake:'40892375/17481817_1280_720_30fps.mp4',forest:'11534489/11534489-hd_1280_720_60fps.mp4',hills:'14386844/14386844-hd_1280_720_30fps.mp4'};
+ let paused=false;
+ const records=[];
+ for(const [page,selector,scene]of sections){
+  if(document.body.dataset.page!==page)continue;
+  const section=document.querySelector(selector);if(!section)continue;
+  section.classList.add('real-wallpaper');
+  if(['.services','.site-footer','.info-hero','.info-vision'].includes(selector))section.classList.add('real-wallpaper-dark');
+  const layer=document.createElement('div');layer.className='real-wallpaper-media';layer.setAttribute('aria-hidden','true');
+  layer.style.backgroundImage='url("nature-'+scene+'.webp")';
+  const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='none';video.tabIndex=-1;video.setAttribute('aria-hidden','true');video.setAttribute('disablepictureinpicture','');video.setAttribute('muted','');video.poster='nature-'+scene+'.webp';
+  layer.append(video);section.prepend(layer);
+  records.push({section,video,src:'https://videos.pexels.com/video-files/'+footage[scene],visible:false});
+ }
+ function update(r){
+  if(paused||reduced.matches||saveData||document.hidden||!r.visible){r.video.pause();return;}
+  if(!r.video.getAttribute('src'))r.video.src=r.src;
+  r.video.play().catch(()=>{});
+ }
+ if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const entry of entries){const r=records.find(r=>r.section===entry.target);r.visible=entry.isIntersecting;update(r);}},{threshold:0.03});records.forEach(r=>obs.observe(r.section));}
+ // Older browsers keep the real photographic poster instead of loading every video.
+ if(records.length&&!reduced.matches&&!saveData){
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='wallpaper-toggle';toggle.setAttribute('aria-pressed','false');
+  const label=()=>{const en=document.documentElement.lang.startsWith('en');toggle.textContent=paused?(en?'Play background':'Achtergrond afspelen'):(en?'Pause background':'Achtergrond pauzeren');};
+  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));label();records.forEach(update);});
+  label();document.body.append(toggle);
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }
+ document.addEventListener('visibilitychange',()=>records.forEach(update));
+ reduced.addEventListener?.('change',()=>records.forEach(update));
 })();

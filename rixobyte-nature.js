@@ -1,52 +1,38 @@
-/* Continuous ambient nature motion for every homepage chapter. */
+/* Real landscape footage from Pexels. See NATURE-CREDITS.md. */
 (() => {
-  "use strict";
-  const targets = document.querySelectorAll('body[data-page="home"] .hero, body[data-page="home"] .projects, body[data-page="home"] .services, body[data-page="home"] .process, body[data-page="home"] .agreements, body[data-page="home"] .maker, body[data-page="home"] .faq, body[data-page="home"] .contact, body[data-page="home"] .site-footer');
-  if (!targets.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const colors = ['#ba8455', '#d1a66e', '#9c7458', '#bd9f6c', '#789377'];
-  let seed = 39721;
-  const random = () => {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  // Pause background leaf animations in sections that are not on screen.
-  // This saves CPU and battery without altering the visual effect when scrolling.
-  const visibleLayers = new WeakMap();
-  const observer = "IntersectionObserver" in window
-    ? new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          const layer = visibleLayers.get(entry.target);
-          if (layer) layer.classList.toggle("ambient-active", entry.isIntersecting);
-        }
-      }, { rootMargin: "160px 0px 160px 0px" })
-    : null;
-  const compact = window.matchMedia("(max-width: 700px)").matches;
-  for (const [index, target] of [...targets].entries()) {
-    const layer = document.createElement('div');
-    layer.className = 'hero-leaves';
-    layer.setAttribute('aria-hidden', 'true');
-    const fragment = document.createDocumentFragment();
-    // Natural stagger: different speeds/starting points, no synchronized 1-second reset.
-    const quantity = compact
-      ? (index === 0 ? 12 : 6)
-      : (index === 0 ? 23 : index === 7 ? 7 : 10);
-    for (let i = 0; i < quantity; i++) {
-      const leaf = document.createElement('span');
-      leaf.className = 'hero-leaf';
-      leaf.style.setProperty('--leaf-x', (random() * 105 - 5).toFixed(1) + '%');
-      leaf.style.setProperty('--leaf-size', (5 + random() * 8).toFixed(1) + 'px');
-      leaf.style.setProperty('--leaf-duration', (19 + random() * 22).toFixed(1) + 's');
-      leaf.style.setProperty('--leaf-delay', (-random() * 44).toFixed(1) + 's');
-      leaf.style.setProperty('--leaf-color', colors[Math.floor(random() * colors.length)]);
-      fragment.appendChild(leaf);
-    }
-    layer.appendChild(fragment);
-    target.prepend(layer);
-    if (observer) {
-      visibleLayers.set(target, layer);
-      observer.observe(target);
-    } else {
-      layer.classList.add("ambient-active");
-    }
-  }
+ 'use strict';
+ if(document.querySelector('.real-wallpaper'))return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const saveData=!!navigator.connection?.saveData;
+ const sections=[['home','.hero','forest'],['home','.projects','lake'],['home','.services','hills'],['home','.process','stream'],['home','.agreements','coast'],['home','.maker','forest'],['home','.faq','river'],['home','.contact','lake'],['home','.site-footer','hills'],['info','.info-hero','hills'],['info','.about-grid','lake'],['info','.info-vision','forest'],['info','.info-details','stream'],['info','.privacy-section','river']];
+ const footage={coast:'11330076/11330076-hd_1280_720_30fps.mp4',stream:'40458254/17287992_1280_720_60fps.mp4',river:'38758839/16467651_1280_720_25fps.mp4',lake:'40892375/17481817_1280_720_30fps.mp4',forest:'11534489/11534489-hd_1280_720_60fps.mp4',hills:'14386844/14386844-hd_1280_720_30fps.mp4'};
+ let paused=false;
+ const records=[];
+ for(const [page,selector,scene]of sections){
+  if(document.body.dataset.page!==page)continue;
+  const section=document.querySelector(selector);if(!section)continue;
+  section.classList.add('real-wallpaper');
+  if(['.services','.site-footer','.info-hero','.info-vision'].includes(selector))section.classList.add('real-wallpaper-dark');
+  const layer=document.createElement('div');layer.className='real-wallpaper-media';layer.setAttribute('aria-hidden','true');
+  layer.style.backgroundImage='url("nature-'+scene+'.webp")';
+  const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='none';video.tabIndex=-1;video.setAttribute('aria-hidden','true');video.setAttribute('disablepictureinpicture','');video.setAttribute('muted','');video.poster='nature-'+scene+'.webp';
+  layer.append(video);section.prepend(layer);
+  records.push({section,video,src:'https://videos.pexels.com/video-files/'+footage[scene],visible:false});
+ }
+ function update(r){
+  if(paused||reduced.matches||saveData||document.hidden||!r.visible){r.video.pause();return;}
+  if(!r.video.getAttribute('src'))r.video.src=r.src;
+  r.video.play().catch(()=>{});
+ }
+ if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const entry of entries){const r=records.find(r=>r.section===entry.target);r.visible=entry.isIntersecting;update(r);}},{threshold:0.03});records.forEach(r=>obs.observe(r.section));}
+ // Older browsers keep the real photographic poster instead of loading every video.
+ if(records.length&&!reduced.matches&&!saveData){
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='wallpaper-toggle';toggle.setAttribute('aria-pressed','false');
+  const label=()=>{const en=document.documentElement.lang.startsWith('en');toggle.textContent=paused?(en?'Play background':'Achtergrond afspelen'):(en?'Pause background':'Achtergrond pauzeren');};
+  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));label();records.forEach(update);});
+  label();document.body.append(toggle);
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ }
+ document.addEventListener('visibilitychange',()=>records.forEach(update));
+ reduced.addEventListener?.('change',()=>records.forEach(update));
 })();

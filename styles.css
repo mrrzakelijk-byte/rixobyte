@@ -2403,7 +2403,7 @@ body[data-page="home"] .hero::before {
   bottom: 0;
   width: 100vw;
   transform: translateX(-50%);
-  background: #dce4d9 url("rixobyte-nature-scene.svg?v=20261119-detail2") center 53% / cover no-repeat;
+  background: #dce4d9 url("nature-forest.webp") center 53% / cover no-repeat;
   border-bottom: 1px solid #afc3b5;
 }
 body[data-page="home"] .hero-leaves {
@@ -2488,27 +2488,27 @@ body[data-page="home"] :is(.projects,.services,.process,.agreements,.maker,.faq,
 }
 /* Dawn: mountain meadow and mist behind the project showcase. */
 body[data-page="home"] .projects::before {
-  background-image: linear-gradient(90deg,rgba(244,244,236,.96) 0%,rgba(244,244,236,.84) 35%,rgba(244,244,236,.6) 100%),url("rixobyte-nature-scene.svg?v=20261119-detail2");
+  background-image: linear-gradient(90deg,rgba(244,244,236,.96) 0%,rgba(244,244,236,.84) 35%,rgba(244,244,236,.6) 100%),url("nature-forest.webp");
   background-position: center,center 58%;
 }
 body[data-page="home"] .project {position:relative;z-index:1}
 body[data-page="home"] .project-art {box-shadow:0 14px 45px rgba(29,61,52,.1)}
 /* Twilight: darker evergreen mountains, lighter text in the services chapter. */
 body[data-page="home"] .services::before {
-  background-image:linear-gradient(90deg,rgba(15,42,38,.94),rgba(18,48,45,.85) 53%,rgba(21,48,52,.74)),url("rixobyte-nature-night.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(15,42,38,.94),rgba(18,48,45,.85) 53%,rgba(21,48,52,.74)),url("nature-forest.webp");
   background-position:center,center 59%;
 }
 body[data-page="home"] .services .service-row {border-bottom-color:rgba(215,229,209,.32)}
 /* Misty forest path: process chapter. */
 body[data-page="home"] .process::before {
-  background-image:linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.82) 44%,rgba(244,244,236,.66)),url("rixobyte-nature-scene.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.82) 44%,rgba(244,244,236,.66)),url("nature-forest.webp");
   background-position:center,center 76%;
 }
 body[data-page="home"] .process-list {background:rgba(248,249,239,.32);border-radius:5px}
 body[data-page="home"] .process-list > li {padding-bottom:16px}
 /* Golden hour: packages and agreements. */
 body[data-page="home"] .agreements::before {
-  background-image:linear-gradient(90deg,rgba(244,244,236,.96),rgba(244,244,236,.8) 55%,rgba(244,244,236,.68)),url("rixobyte-nature-dusk.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(244,244,236,.96),rgba(244,244,236,.8) 55%,rgba(244,244,236,.68)),url("nature-forest.webp");
   background-position:center,center 68%;
 }
 body[data-page="home"] .agreements .agreement-card {
@@ -2521,13 +2521,13 @@ body[data-page="home"] .agreements .agreements-note {background:rgba(251,250,241
 body[data-page="home"] .maker {background:#e8ebdf}
 body[data-page="home"] .maker::before {
   width:100%;
-  background-image:linear-gradient(90deg,rgba(234,236,221,.6),rgba(237,239,226,.92) 48%,rgba(244,244,236,.94)),url("rixobyte-nature-dusk.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(234,236,221,.6),rgba(237,239,226,.92) 48%,rgba(244,244,236,.94)),url("nature-forest.webp");
   background-position:center,center 66%;
 }
 body[data-page="home"] .maker-symbol img {filter:drop-shadow(0 9px 16px rgba(25,54,46,.12))}
 /* FAQs: drifting clouds behind glass-like text panels. */
 body[data-page="home"] .faq::before {
-  background-image:linear-gradient(90deg,rgba(244,244,236,.97),rgba(244,244,236,.92) 47%,rgba(244,244,236,.72)),url("rixobyte-nature-scene.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(244,244,236,.97),rgba(244,244,236,.92) 47%,rgba(244,244,236,.72)),url("nature-forest.webp");
   background-position:center,center 27%;
 }
 body[data-page="home"] .faq-list {
@@ -2539,7 +2539,7 @@ body[data-page="home"] .faq-list {
 }
 /* Contact: warm evening valley with a readable translucent form. */
 body[data-page="home"] .contact::before {
-  background-image:linear-gradient(90deg,rgba(235,239,222,.94),rgba(232,237,222,.83) 42%,rgba(232,237,222,.72)),url("rixobyte-nature-dusk.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(235,239,222,.94),rgba(232,237,222,.83) 42%,rgba(232,237,222,.72)),url("nature-forest.webp");
   background-position:center,center 55%;
 }
 body[data-page="home"] .contact .quote-form {
@@ -2556,7 +2556,7 @@ body[data-page="home"] .site-footer {
   color:#f1f4e7;
 }
 body[data-page="home"] .site-footer::before {
-  background-image:linear-gradient(90deg,rgba(18,42,45,.94),rgba(18,42,45,.88) 52%,rgba(18,42,45,.78)),url("rixobyte-nature-night.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(18,42,45,.94),rgba(18,42,45,.88) 52%,rgba(18,42,45,.78)),url("nature-forest.webp");
   background-position:center,center 63%;
 }
 body[data-page="home"] .site-footer .rix-footer-col {border-color:rgba(233,243,228,.24)}
@@ -2674,7 +2674,7 @@ body[data-page="home"] .projects::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.9) 0%,rgba(244,244,236,.1) 12%,rgba(244,244,236,.1) 87%,rgba(244,244,236,.74) 100%),
     linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.66) 53%,rgba(244,244,236,.43)),
-    url("rixobyte-nature-scene.svg?v=20261119-detail2");
+    url("nature-forest.webp");
   background-size:cover,cover,cover;
   background-position:center,center,center 60%;
 }
@@ -2682,34 +2682,34 @@ body[data-page="home"] .process::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.8),transparent 14%,transparent 86%,rgba(244,244,236,.75)),
     linear-gradient(90deg,rgba(244,244,236,.89),rgba(244,244,236,.7) 54%,rgba(244,244,236,.5)),
-    url("rixobyte-nature-scene.svg?v=20261119-detail2");
+    url("nature-forest.webp");
   background-position:center,center,center 78%;
 }
 body[data-page="home"] .agreements::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.85),transparent 15%,transparent 85%,rgba(244,244,236,.8)),
     linear-gradient(90deg,rgba(244,244,236,.9),rgba(244,244,236,.72) 58%,rgba(244,244,236,.58)),
-    url("rixobyte-nature-dusk.svg?v=20261119-detail2");
+    url("nature-forest.webp");
   background-position:center,center,center 65%;
 }
 body[data-page="home"] .faq::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.83),transparent 12%,transparent 88%,rgba(244,244,236,.82)),
     linear-gradient(90deg,rgba(244,244,236,.93),rgba(244,244,236,.8) 50%,rgba(244,244,236,.53)),
-    url("rixobyte-nature-scene.svg?v=20261119-detail2");
+    url("nature-forest.webp");
   background-position:center,center,center 38%;
 }
 body[data-page="home"] .services::before {
   background-image:
     linear-gradient(180deg,rgba(16,42,40,.8),transparent 14%,transparent 88%,rgba(16,42,40,.76)),
     linear-gradient(90deg,rgba(15,42,38,.91),rgba(18,48,45,.77) 52%,rgba(21,48,52,.62)),
-    url("rixobyte-nature-night.svg?v=20261119-detail2");
+    url("nature-forest.webp");
 }
 body[data-page="home"] .contact::before {
   background-image:
     linear-gradient(180deg,rgba(235,239,222,.65),transparent 15%,transparent 86%,rgba(235,239,222,.8)),
     linear-gradient(90deg,rgba(235,239,222,.92),rgba(232,237,222,.79) 43%,rgba(232,237,222,.62)),
-    url("rixobyte-nature-dusk.svg?v=20261119-detail2");
+    url("nature-forest.webp");
 }
 /* Full viewport effects should never introduce their own vertical scroller. */
 body[data-page="home"] .hero-leaves { overflow:hidden; }
@@ -2755,14 +2755,14 @@ body[data-page="info"] :is(.info-hero,.about-grid,.info-vision,.info-details,.pr
   background-repeat:no-repeat;
 }
 body[data-page="info"] .info-hero::before {
-  background-image:linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.78) 58%,rgba(244,244,236,.57)),url("rixobyte-nature-scene.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.78) 58%,rgba(244,244,236,.57)),url("nature-forest.webp");
   background-position:center,center 34%;
 }
 body[data-page="info"] .about-grid {
   padding-block:clamp(48px,7vw,95px);
 }
 body[data-page="info"] .about-grid::before {
-  background-image:linear-gradient(180deg,rgba(244,244,236,.75),rgba(244,244,236,.82) 20%,rgba(244,244,236,.88) 80%,rgba(244,244,236,.72)),url("rixobyte-nature-scene.svg?v=20261119-detail2");
+  background-image:linear-gradient(180deg,rgba(244,244,236,.75),rgba(244,244,236,.82) 20%,rgba(244,244,236,.88) 80%,rgba(244,244,236,.72)),url("nature-forest.webp");
   background-position:center,center 62%;
 }
 body[data-page="info"] .about-art {
@@ -2776,7 +2776,7 @@ body[data-page="info"] .info-vision {
   align-items:start;
 }
 body[data-page="info"] .info-vision::before {
-  background-image:linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.83) 56%,rgba(244,244,236,.68)),url("rixobyte-nature-dusk.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.83) 56%,rgba(244,244,236,.68)),url("nature-forest.webp");
   background-position:center,center 70%;
 }
 body[data-page="info"] .info-vision-intro .eyebrow {
@@ -2790,7 +2790,7 @@ body[data-page="info"] .info-vision-copy {
   color:#3d5144;
 }
 body[data-page="info"] .info-details::before {
-  background-image:linear-gradient(90deg,rgba(244,244,236,.95),rgba(244,244,236,.87) 58%,rgba(244,244,236,.73)),url("rixobyte-nature-scene.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(244,244,236,.95),rgba(244,244,236,.87) 58%,rgba(244,244,236,.73)),url("nature-forest.webp");
   background-position:center,center 69%;
 }
 body[data-page="info"] .info-details dl {
@@ -2800,7 +2800,7 @@ body[data-page="info"] .info-details dl {
   backdrop-filter:blur(6px);
 }
 body[data-page="info"] .privacy-section::before {
-  background-image:linear-gradient(90deg,rgba(230,236,224,.95),rgba(230,236,224,.88) 52%,rgba(230,236,224,.78)),url("rixobyte-nature-dusk.svg?v=20261119-detail2");
+  background-image:linear-gradient(90deg,rgba(230,236,224,.95),rgba(230,236,224,.88) 52%,rgba(230,236,224,.78)),url("nature-forest.webp");
   background-position:center,center 48%;
 }
 body[data-page="info"] .privacy-section {
@@ -2852,7 +2852,7 @@ body[data-page="info"] .info-nature-leaf {
 body[data-page="info"] .info-hero::before {
   background-image:
     linear-gradient(90deg,rgba(10,27,37,.94) 0%,rgba(11,32,43,.82) 45%,rgba(12,34,48,.38) 100%),
-    url("rixobyte-night-cabin.svg?v=1");
+    url("nature-forest.webp");
   background-position:center,center 45%;
 }
 body[data-page="info"] .info-hero,
@@ -2868,7 +2868,7 @@ body[data-page="info"] .info-hero .back-link {color:#e7ebdf}
 body[data-page="info"] .about-grid::before {
   background-image:
     linear-gradient(180deg,rgba(237,242,232,.8),rgba(237,242,232,.74) 48%,rgba(237,242,232,.88)),
-    url("rixobyte-night-cabin.svg?v=1");
+    url("nature-forest.webp");
   background-position:center,center 71%;
 }
 body[data-page="info"] .about-grid .about-art {
@@ -2885,7 +2885,7 @@ body[data-page="info"] .about-grid .about-content {
 body[data-page="info"] .info-vision::before {
   background-image:
     linear-gradient(90deg,rgba(12,31,43,.94),rgba(14,35,44,.84) 60%,rgba(16,40,48,.67)),
-    url("rixobyte-night-cabin.svg?v=1");
+    url("nature-forest.webp");
   background-position:center,center 52%;
 }
 body[data-page="info"] .info-vision,
@@ -2896,7 +2896,7 @@ body[data-page="info"] .info-vision .info-vision-copy {color:#d9e5dc}
 body[data-page="info"] .info-details::before {
   background-image:
     linear-gradient(90deg,rgba(242,244,235,.94),rgba(242,244,235,.79) 57%,rgba(242,244,235,.54)),
-    url("rixobyte-night-cabin.svg?v=1");
+    url("nature-forest.webp");
   background-position:center,center 74%;
 }
 body[data-page="info"] .info-details dl {
@@ -2905,13 +2905,13 @@ body[data-page="info"] .info-details dl {
 body[data-page="info"] .privacy-section::before {
   background-image:
     linear-gradient(90deg,rgba(229,236,228,.95),rgba(230,238,230,.87) 52%,rgba(229,238,229,.69)),
-    url("rixobyte-night-cabin.svg?v=1");
+    url("nature-forest.webp");
   background-position:center,center 42%;
 }
 body[data-page="info"] .privacy-section {background:transparent}
 @media (max-width:800px) {
   body[data-page="info"] .info-hero::before {
-    background-image:linear-gradient(90deg,rgba(10,27,37,.94),rgba(10,27,37,.74)),url("rixobyte-night-cabin.svg?v=1");
+    background-image:linear-gradient(90deg,rgba(10,27,37,.94),rgba(10,27,37,.74)),url("nature-forest.webp");
     background-position:center,63% center;
   }
   body[data-page="info"] .about-grid .about-content {padding:22px}
@@ -2956,82 +2956,82 @@ body[data-page="home"] .projects::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.72),transparent 14%,transparent 85%,rgba(244,244,236,.68)),
     linear-gradient(90deg,rgba(244,244,236,.91) 0%,rgba(244,244,236,.72) 42%,rgba(244,244,236,.19) 100%),
-    url("rixobyte-scene-lake.svg?v=20261120-v2");
+    url("nature-lake.webp");
   background-position:center,center,center 54%;
 }
 body[data-page="home"] .services::before {
   background-image:
     linear-gradient(180deg,rgba(12,35,38,.56),transparent 13%,transparent 85%,rgba(12,35,38,.68)),
     linear-gradient(90deg,rgba(11,31,40,.91),rgba(11,31,40,.78) 53%,rgba(11,31,40,.32)),
-    url("rixobyte-scene-aurora.svg?v=20261120-v2");
+    url("nature-hills.webp");
   background-position:center,center,center 52%;
 }
 body[data-page="home"] .process::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.71),transparent 15%,transparent 85%,rgba(244,244,236,.74)),
     linear-gradient(90deg,rgba(244,244,236,.92),rgba(244,244,236,.72) 53%,rgba(244,244,236,.28)),
-    url("rixobyte-scene-forest.svg?v=20261120-v2");
+    url("nature-forest.webp");
   background-position:center,center,center 52%;
 }
 body[data-page="home"] .agreements::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.73),transparent 15%,transparent 85%,rgba(244,244,236,.73)),
     linear-gradient(90deg,rgba(244,244,236,.93),rgba(244,244,236,.75) 55%,rgba(244,244,236,.25)),
-    url("rixobyte-scene-coast.svg?v=20261120-v2");
+    url("nature-coast.webp");
   background-position:center,center,center 57%;
 }
 body[data-page="home"] .maker::before {
   width:100vw;
   background-image:
     linear-gradient(90deg,rgba(240,243,230,.74),rgba(242,245,232,.84) 49%,rgba(244,244,236,.94)),
-    url("rixobyte-scene-garden.svg?v=20261120-v2");
+    url("nature-forest.webp");
   background-position:center,center 48%;
 }
 body[data-page="home"] .faq::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.73),transparent 14%,transparent 86%,rgba(244,244,236,.8)),
     linear-gradient(90deg,rgba(244,244,236,.92),rgba(244,244,236,.79) 52%,rgba(244,244,236,.30)),
-    url("rixobyte-scene-falls.svg?v=20261120-v2");
+    url("nature-stream.webp");
   background-position:center,center,center 54%;
 }
 body[data-page="home"] .contact::before {
   background-image:
     linear-gradient(180deg,rgba(237,239,230,.75),transparent 16%,transparent 87%,rgba(237,239,230,.7)),
     linear-gradient(90deg,rgba(237,239,230,.91),rgba(237,239,230,.73) 49%,rgba(237,239,230,.27)),
-    url("rixobyte-scene-twilight.svg?v=20261120-v2");
+    url("nature-lake.webp");
   background-position:center,center,center 50%;
 }
 body[data-page="home"] .site-footer::before {
   background-image:
     linear-gradient(90deg,rgba(13,33,40,.94),rgba(13,33,40,.81) 55%,rgba(13,33,40,.46)),
-    url("rixobyte-scene-starwood.svg?v=20261120-v2");
+    url("nature-hills.webp");
   background-position:center,center 56%;
 }
 body[data-page="info"] .about-grid::before {
   background-image:
     linear-gradient(180deg,rgba(239,242,235,.7),rgba(239,242,235,.84) 88%),
     linear-gradient(90deg,rgba(239,242,235,.73),rgba(239,242,235,.47)),
-    url("rixobyte-scene-moonlake.svg?v=20261120-v2");
+    url("nature-lake.webp");
   background-position:center,center,center 55%;
 }
 body[data-page="info"] .info-vision::before {
   background-image:
     linear-gradient(90deg,rgba(13,29,43,.92),rgba(13,29,43,.83) 55%,rgba(13,29,43,.41)),
-    url("rixobyte-scene-starridge.svg?v=20261120-v2");
+    url("nature-hills.webp");
   background-position:center,center 47%;
 }
 body[data-page="info"] .info-details::before {
   background-image:
     linear-gradient(180deg,rgba(244,244,236,.68),transparent 17%,transparent 85%,rgba(244,244,236,.75)),
     linear-gradient(90deg,rgba(244,244,236,.92),rgba(244,244,236,.68) 55%,rgba(244,244,236,.27)),
-    url("rixobyte-scene-lanternpath.svg?v=20261120-v2");
+    url("nature-forest.webp");
   background-position:center,center,center 49%;
 }
 body[data-page="info"] .privacy-section::before {
   background-image:
     linear-gradient(180deg,rgba(230,236,229,.73),transparent 12%,transparent 88%,rgba(230,236,229,.75)),
     linear-gradient(90deg,rgba(230,236,229,.95),rgba(230,236,229,.84) 57%,rgba(230,236,229,.38)),
-    url("rixobyte-scene-nightmarsh.svg?v=20261120-v2");
+    url("nature-river.webp");
   background-position:center,center,center 62%;
 }
 @media(max-width:760px){
@@ -3042,3 +3042,28 @@ body[data-page="info"] .privacy-section::before {
   body[data-page="home"] .maker::before {background-position:center,63% center}
   body[data-page="info"] .info-vision::before {background-position:center,61% center}
 }
+
+/* Real photographic landscape backgrounds, December 2026. */
+body[data-page] .real-wallpaper{position:relative;isolation:isolate;}
+body[data-page] .real-wallpaper > .real-wallpaper-media{
+ position:absolute!important;z-index:-2!important;left:50%;top:0;bottom:0;
+ width:100vw;max-width:none;transform:translateX(-50%);overflow:hidden;
+ pointer-events:none;background-size:cover;background-position:center;
+}
+body[data-page] .real-wallpaper-media video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;}
+body[data-page] .real-wallpaper::before{
+ background-color:transparent!important;
+ background-image:linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.82) 48%,rgba(244,244,236,.4)),linear-gradient(180deg,rgba(244,244,236,.18),transparent 25%,transparent 75%,rgba(244,244,236,.32))!important;
+ z-index:-1;pointer-events:none;
+}
+body[data-page] .real-wallpaper-dark::before{
+ background-image:linear-gradient(90deg,rgba(10,27,31,.94),rgba(10,27,31,.82) 52%,rgba(10,27,31,.48))!important;
+}
+body[data-page] :is(.hero-leaves,.info-nature-leaves){display:none!important}
+@media(max-width:700px){
+ body[data-page] .real-wallpaper::before{background-image:linear-gradient(90deg,rgba(244,244,236,.94),rgba(244,244,236,.82))!important}
+ body[data-page] .real-wallpaper-dark::before{background-image:linear-gradient(90deg,rgba(10,27,31,.94),rgba(10,27,31,.8))!important}
+}
+
+.wallpaper-toggle{position:fixed;left:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:90;border:1px solid #d7dacd;border-radius:20px;padding:7px 12px;color:#325d3d;background:#f4f4eced;font:12px/1.5 Manrope,Arial,sans-serif;cursor:pointer}
+.wallpaper-toggle:focus-visible{outline:3px solid #7fa770;outline-offset:3px}
