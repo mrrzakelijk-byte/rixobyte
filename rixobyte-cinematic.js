@@ -46,8 +46,7 @@
   const scrub = $$('.section-intro h2, .agreements h2, .maker h2, .faq h2, .contact h2').map((el) => {
     const c = getComputedStyle(el).color;
     el.style.setProperty('--rx-c', c);
-    el.style.setProperty('--rx-dim', 'color-mix(in srgb, ' + c + ' 20%, transparent)');
-    el.classList.add('rx-scrub');
+        el.classList.add('rx-scrub');
     return el;
   });
 

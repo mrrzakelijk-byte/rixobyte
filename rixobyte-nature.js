@@ -61,13 +61,6 @@
   records.forEach(r=>obs.observe(r.section));
  }
  // Older browsers keep the real photographic poster instead of loading every video.
- if(records.length&&!reduced.matches&&!saveData){
-  const toggle=document.createElement('button');toggle.type='button';toggle.className='wallpaper-toggle';toggle.setAttribute('aria-pressed','false');
-  const label=()=>{const en=document.documentElement.lang.startsWith('en');toggle.textContent=paused?(en?'Play background':'Achtergrond afspelen'):(en?'Pause background':'Achtergrond pauzeren');};
-  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));label();schedule();});
-  label();document.body.append(toggle);
-  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- }
  document.addEventListener('visibilitychange',schedule);
  reduced.addEventListener?.('change',schedule);
 })();

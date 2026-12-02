@@ -98,6 +98,6 @@
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();setOpen(false);}});
   $('.rb-form').addEventListener('submit',e=>{e.preventDefault();submit(input.value);});
   let seen=false;try{seen=sessionStorage.getItem('rb-hint')==='1';}catch(e){}
-  if(!seen)setTimeout(()=>{if(panel.hidden)hint.hidden=false;},3500);
+  if(!seen)setTimeout(()=>{if(panel.hidden){hint.hidden=false;setTimeout(hideHint,9000);}},3500);
   translate(); new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
