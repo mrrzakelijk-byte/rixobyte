@@ -17,22 +17,43 @@
   layer.style.backgroundImage='url("nature-'+scene+'.webp")';
   const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.loop=true;video.playsInline=true;video.preload='none';video.tabIndex=-1;video.setAttribute('aria-hidden','true');video.setAttribute('disablepictureinpicture','');video.setAttribute('muted','');video.poster='nature-'+scene+'.webp';
   layer.append(video);section.prepend(layer);
-  records.push({section,video,src:'https://videos.pexels.com/video-files/'+footage[scene],visible:false});
+  records.push({section,video,src:'https://videos.pexels.com/video-files/'+footage[scene],ratio:0,failed:false});
  }
- function update(r){
-  if(paused||reduced.matches||saveData||document.hidden||!r.visible){r.video.pause();return;}
-  if(!r.video.getAttribute('src'))r.video.src=r.src;
+ // Only the single most visible section plays at a time: several decoding
+ // videos at once is the main cause of scroll stutter.
+ let activeRecord=null,pending=0;
+ function stop(r){r.video.pause();r.video.classList.remove('is-playing');}
+ function start(r){
+  if(!r.video.getAttribute('src')){
+   r.video.addEventListener('playing',()=>r.video.classList.add('is-playing'),{once:true});
+   r.video.addEventListener('error',()=>{r.failed=true;r.video.classList.remove('is-playing');},{once:true});
+   r.video.src=r.src;
+  }
   r.video.play().catch(()=>{});
  }
- if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>{for(const entry of entries){const r=records.find(r=>r.section===entry.target);r.visible=entry.isIntersecting;update(r);}},{threshold:0.03});records.forEach(r=>obs.observe(r.section));}
+ function update(){
+  pending=0;
+  const off=paused||reduced.matches||saveData||document.hidden;
+  let best=null;
+  if(!off)for(const r of records){if(!r.failed&&r.ratio>0.05&&(!best||r.ratio>best.ratio))best=r;}
+  if(best===activeRecord&&best&&!best.video.paused)return;
+  for(const r of records)if(r!==best)stop(r);
+  activeRecord=best;
+  if(best)start(best);
+ }
+ const schedule=()=>{if(!pending)pending=requestAnimationFrame(update);};
+ if('IntersectionObserver'in window){
+  const obs=new IntersectionObserver(entries=>{for(const entry of entries){const r=records.find(r=>r.section===entry.target);if(r)r.ratio=entry.intersectionRatio;}schedule();},{threshold:[0,0.05,0.15,0.3,0.5,0.75,1]});
+  records.forEach(r=>obs.observe(r.section));
+ }
  // Older browsers keep the real photographic poster instead of loading every video.
  if(records.length&&!reduced.matches&&!saveData){
   const toggle=document.createElement('button');toggle.type='button';toggle.className='wallpaper-toggle';toggle.setAttribute('aria-pressed','false');
   const label=()=>{const en=document.documentElement.lang.startsWith('en');toggle.textContent=paused?(en?'Play background':'Achtergrond afspelen'):(en?'Pause background':'Achtergrond pauzeren');};
-  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));label();records.forEach(update);});
+  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));label();schedule();});
   label();document.body.append(toggle);
   new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  }
- document.addEventListener('visibilitychange',()=>records.forEach(update));
- reduced.addEventListener?.('change',()=>records.forEach(update));
+ document.addEventListener('visibilitychange',schedule);
+ reduced.addEventListener?.('change',schedule);
 })();
