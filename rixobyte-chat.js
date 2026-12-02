@@ -69,7 +69,7 @@
     message('');
     const status=messages.lastElementChild;
     status.classList.add('rb-typing');status.setAttribute('aria-label',lang==='nl'?'Rixo typt…':'Rixo is typing…');
-    status.innerHTML='<i></i><i></i><i></i>';
+    status.innerHTML='<span class="rb-spin"><b>R</b></span><span class="rb-typing-text"></span><i></i><i></i><i></i>';status.querySelector('.rb-typing-text').textContent=lang==='nl'?'Rixo typt':'Rixo is typing';
     const requestMessages=[...history,{role:'user',content:text}].slice(-9);
     try {
       const response=await fetch('https://rixobyte-chat-api.mrr-zakelijk.chatgpt.site/chat',{
