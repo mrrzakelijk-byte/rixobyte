@@ -43,3 +43,6 @@ body[data-page="home"] .hero .hero-topline,body[data-page="home"] .hero .hero-fo
  .rx-marquee-inner{animation:none}
  .rx-progress{display:none}
 }
+
+/* Contact form card keeps its own height instead of stretching to the column next to it */
+body[data-page="home"] .contact-grid{align-items:start}
