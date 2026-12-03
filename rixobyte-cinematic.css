@@ -15,13 +15,13 @@ body[data-page="home"] .hero .hero-aside>*:nth-child(3){animation-delay:.7s}
 body[data-page="home"] .hero .hero-topline,body[data-page="home"] .hero .hero-foot{animation:rx-fade 1s ease .9s both}
 
 /* Giant marquee band */
-.rx-marquee{position:relative;overflow:hidden;padding:clamp(28px,5vw,64px) 0;background:var(--dark,#17382b);color:#f4f4ec;user-select:none}
+.rx-marquee{position:relative;overflow:hidden;padding:clamp(16px,2.4vw,36px) 0;background:var(--dark,#17382b);color:#f4f4ec;user-select:none}
 .rx-marquee-track{display:flex;width:max-content;will-change:transform}
 .rx-marquee-inner{display:flex;width:max-content;animation:rx-drift 38s linear infinite;will-change:transform}
-.rx-row{display:flex;align-items:center;flex-shrink:0;gap:clamp(24px,4vw,64px);padding-right:clamp(24px,4vw,64px)}
-.rx-row span{font:800 clamp(54px,11vw,170px)/1 Manrope,Arial,sans-serif;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;color:#2f6a4a}
+.rx-row{display:flex;align-items:center;flex-shrink:0;gap:clamp(18px,2.6vw,44px);padding-right:clamp(18px,2.6vw,44px)}
+.rx-row span{font:800 clamp(30px,5vw,76px)/1 Manrope,Arial,sans-serif;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;color:#2f6a4a}
 .rx-row span:nth-of-type(even){color:#f4f4ec}
-.rx-row b{font-size:clamp(28px,5vw,72px);color:#7fa770;font-weight:400}
+.rx-row b{font-size:clamp(16px,2.4vw,34px);color:#7fa770;font-weight:400}
 @keyframes rx-drift{to{transform:translate3d(calc(var(--rx-w,1200px) * -1),0,0)}}
 
 /* Scroll-filled headlines: colour fades in with scroll (no background-clip, so nothing gets cut off) */
