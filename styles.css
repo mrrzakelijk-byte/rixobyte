@@ -3072,4 +3072,4 @@ body[data-page] :is(.hero-leaves,.info-nature-leaves){display:none!important}
 
 
 .art-motorsport { background: #c6ccd0; }
-.art-motorsport .site-window { background: #17191c; }
+.art-motorsport .site-window { background: #fff; border: 0; outline: 0; }
