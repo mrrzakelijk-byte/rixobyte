@@ -8,7 +8,7 @@ Je hoeft niets te installeren. De website bestaat uit HTML, CSS en JavaScript.
 ## Wat is vernieuwd?
 
 - Een compleet nieuw ontwerp met rustige kleuren, duidelijke typografie en grote projectbeelden.
-- Vier zichtbare projecten: Aripa Autosleepdienst, Rijschool Arend, Akaareno en Glansora.
+- Vijf zichtbare projecten: Aripa Autosleepdienst, Rijschool Arend, TheMotorsportEditor, Glansora en Akaareno.
 - Een vernieuwde homepage en pagina over Raman/Rixobyte.
 - Duidelijke diensten, werkwijze, veelgestelde vragen en contactmogelijkheden.
 - Volledige Nederlandse en Engelse teksten, inclusief labels, foutmeldingen en paginatitels.
@@ -68,3 +68,6 @@ De Aripa-projectfoto en het Aripa-logo komen van de door jou opgegeven website:
 
 De foto bij Aripa is een projectbeeld, geen screenshot van de website.
 Manrope is lokaal opgenomen onder de SIL Open Font License; zie `Manrope-LICENSE.txt`.
+
+## Rixo projectkennis
+De chat gebruikt de actuele projectkaarten op de homepage, aangevuld met gecontroleerde projectbeschrijvingen in rixobyte-chat.js. Algemene vragen over de lijst, aantallen en de nieuwste bekende toevoeging krijgen lokaal een antwoord. Andere projectvragen sturen de openbare projectcontext mee naar de bestaande AI-API. Nieuwe kaarten verschijnen automatisch in de kennislijst; wanneer meerdere nieuwe kaarten worden aangetroffen, wordt niet gegokt welke het nieuwste is. De externe AI-backend is niet gewijzigd.
