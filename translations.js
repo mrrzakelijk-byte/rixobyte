@@ -46,6 +46,11 @@ window.RIXOBYTE_TRANSLATIONS = {
     rijschoolarendTag: "Webdesign & development",
     rijschoolarendDesc:
       "Rijlessen en pakketten overzichtelijk bij elkaar, met een korte route naar de eerste proefles.",
+    motorsportAlt: "TheMotorsportEditor — BMW M Studio",
+    motorsportLink: "Bekijk TheMotorsportEditor (opent in nieuw tabblad)",
+    motorsportCat: "Automotive",
+    motorsportTag: "Interactieve 3D-configurator",
+    motorsportDesc: "Een interactieve BMW M-configurator met 3D-modellen, tuning, motorgeluid en een live prijsindicatie.",
     akaarenoAlt: "Voorbeeld van de website Akaareno",
     akaarenoLink: "Bekijk Akaareno (opent in nieuw tabblad)",
     akaarenoCat: "Renovatie & aannemerij",
@@ -306,6 +311,11 @@ window.RIXOBYTE_TRANSLATIONS = {
     rijschoolarendTag: "Design & development",
     rijschoolarendDesc:
       "Driving lessons and packages in one place, with a clear route to booking a trial lesson.",
+    motorsportAlt: "TheMotorsportEditor — BMW M Studio",
+    motorsportLink: "Visit TheMotorsportEditor (opens in a new tab)",
+    motorsportCat: "Automotive",
+    motorsportTag: "Interactive 3D configurator",
+    motorsportDesc: "An interactive BMW M configurator with 3D models, tuning, simulated engine sounds and live price estimates.",
     akaarenoAlt: "Preview of the Akaareno website",
     akaarenoLink: "Visit Akaareno (opens in a new tab)",
     akaarenoCat: "Renovation & construction",

@@ -3070,3 +3070,6 @@ body[data-page] :is(.hero-leaves,.info-nature-leaves){display:none!important}
  body[data-page] .real-wallpaper-dark::before{background-image:linear-gradient(90deg,rgba(10,27,31,.94),rgba(10,27,31,.8))!important}
 }
 
+
+.art-motorsport { background: #c6ccd0; }
+.art-motorsport .site-window { background: #17191c; }
