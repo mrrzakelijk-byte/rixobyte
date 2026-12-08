@@ -19,28 +19,9 @@
   bar.setAttribute('aria-hidden', 'true');
   document.body.append(bar);
 
-  /* Marquee band after the hero */
-  let marquee = null, track = null, rowW = 1200;
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    const words = ['Webdesign', 'Development', 'Redesign', 'Websites', 'Rixobyte'];
-    const rowHtml = '<div class="rx-row">' + words.map((w) => '<span>' + w + '</span><b>✦</b>').join('') + '</div>';
-    marquee = document.createElement('div');
-    marquee.className = 'rx-marquee';
-    marquee.setAttribute('aria-hidden', 'true');
-    marquee.innerHTML = '<div class="rx-marquee-track"><div class="rx-marquee-inner">' + rowHtml.repeat(5) + '</div></div>';
-    hero.after(marquee);
-    track = marquee.firstElementChild;
-    const measure = () => {
-      const row = marquee.querySelector('.rx-row');
-      if (!row) return;
-      rowW = row.getBoundingClientRect().width || 1200;
-      marquee.style.setProperty('--rx-w', rowW + 'px');
-    };
-    measure();
-    addEventListener('resize', measure);
-    document.fonts && document.fonts.ready.then(measure);
-  }
+  // No marquee band between the hero and projects.
+  const marquee = null, track = null, rowW = 1200;
+  const hero = document.querySelector(".hero");
 
   /* Scroll-filled headlines */
   const scrub = $$('.section-intro h2, .agreements h2, .maker h2, .faq h2, .contact h2').map((el) => {
