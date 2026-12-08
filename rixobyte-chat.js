@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   if (document.getElementById('rb-chat')) return;
-  const icon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4.5L7 19v-4a3 3 0 0 1-2-2.8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 5.8l.95 2.25 2.25.95-2.25.95L12 12.2l-.95-2.25L8.8 9l2.25-.95z" fill="currentColor"/></svg>';
+  const icon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 13V10a8 8 0 0 1 16 0v3M4 10H3v7h4v-7H4Zm16 0h1v7h-4v-7h3Zm0 7v2a2 2 0 0 1-2 2h-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const copy = {
-    nl: {open:'Chat openen',close:'Chat sluiten',name:'Rixo',sub:'Online · AI-assistent van Rixobyte',hint:'Vragen? Ik help je graag!',welcome:'Hoi, ik ben Rixo! Ik beantwoord je vragen over websites, prijzen en planning. Kies een onderwerp of typ gewoon je vraag.',note:'Automatische antwoorden uit de website · nog geen live AI of medewerker.',placeholder:'Stel je vraag…',send:'Versturen',label:'Jouw bericht',contact:'Contact met Raman',topics:['Wat kost een website?','Wat kan Rixobyte voor mij doen?','Hoe lang duurt het?','Ik wil een offerte','Wat is jullie nieuwste project?'],fallback:'Hier heb ik geen vast antwoord op. Neem contact op met Raman; hij helpt je verder.',greeting:'Hoi! Ik help met vragen over websites, prijzen, planning en onderhoud. Waar wil je meer over weten?',thanks:'Graag gedaan! Heb je nog een vraag over je website?',answers:[
+    nl: {open:'Chat openen',close:'Chat sluiten',name:'Rixobyte.',sub:'Digitale assistent',hint:'Vragen? Ik help je graag!',welcome:'Een vraag over je website? Stel hem hieronder.',note:'Automatische antwoorden uit de website · nog geen live AI of medewerker.',placeholder:'Stel je vraag…',send:'Versturen',label:'Jouw bericht',contact:'Contact met Raman',topics:['Wat kost een website?','Welke diensten bieden jullie?','Hoe lang duurt het?','Bekijk de projecten'],fallback:'Hier heb ik geen vast antwoord op. Neem contact op met Raman; hij helpt je verder.',greeting:'Hoi! Ik help met vragen over websites, prijzen, planning en onderhoud. Waar wil je meer over weten?',thanks:'Graag gedaan! Heb je nog een vraag over je website?',answers:[
       ['prijs|kost|tarief|budget|offerte|euro','De prijs hangt af van het aantal pagina’s, de functies en de beschikbare inhoud. Na een kennismaking ontvang je een offerte met een duidelijke omschrijving en prijs. Vertel Raman wat je wilt laten maken.'],
       ['hoe lang|duur|planning|wanneer|snel|oplever','De planning hangt af van de grootte van je project en de beschikbaarheid van teksten, foto’s en feedback. Raman spreekt de planning met je af voordat het werk begint.'],
       ['bestaand|aanpas|redesign|vernieuw','Ja, Rixobyte kan je bestaande website bekijken en verbeteren. Samen bespreek je of aanpassen of opnieuw opbouwen het beste bij je wensen past.'],
@@ -15,7 +15,7 @@
       ['wie|raman|over jou|bedrijf','Rixobyte is het merk van Raman Resitoglu voor webdesign, softwareontwikkeling en digitale ondersteuning, onder RamanVision. Je hebt direct contact met de maker.'],
       ['ai|mens|robot|chatgpt','Ik geef vaste antwoorden op veelgestelde vragen over Rixobyte. Er is nog geen AI-dienst gekoppeld. Voor persoonlijk advies kun je Raman bereiken.']
     ]},
-    en: {open:'Open chat',close:'Close chat',name:'Rixo',sub:'Online · Rixobyte AI assistant',hint:'Questions? Happy to help!',welcome:'Hi, I am Rixo! I can answer questions about websites, pricing and timing. Pick a topic or just type your question.',note:'Automatic answers from this website · no live AI or human agent yet.',placeholder:'Ask your question…',send:'Send',label:'Your message',contact:'Contact Raman',topics:['How much does a website cost?','What does Rixobyte do?','How long does it take?','I would like a quote','What is your latest project?'],fallback:'I do not have a prepared answer to that. Contact Raman and he can help you personally.',greeting:'Hi! I can help with questions about websites, pricing, timing and maintenance. What would you like to know?',thanks:'You are welcome! Any other questions about your website?',answers:[
+    en: {open:'Open chat',close:'Close chat',name:'Rixobyte.',sub:'Digital assistant',hint:'Questions? Happy to help!',welcome:'A question about your website? Ask below.',note:'Automatic answers from this website · no live AI or human agent yet.',placeholder:'Ask your question…',send:'Send',label:'Your message',contact:'Contact Raman',topics:['What does a website cost?','What services do you offer?','How long does it take?','Show the projects'],fallback:'I do not have a prepared answer to that. Contact Raman and he can help you personally.',greeting:'Hi! I can help with questions about websites, pricing, timing and maintenance. What would you like to know?',thanks:'You are welcome! Any other questions about your website?',answers:[
       ['cost|price|pricing|budget|quote|euro','Pricing depends on the number of pages, features and available content. After an introduction, Raman provides a quote describing the work and price. Tell him about your plans.'],
       ['how long|timing|timeline|when|delivery|quick','Timing depends on the size of your project and the availability of text, images and feedback. The schedule is agreed before work begins.'],
       ['existing|redesign|change|update|rebuild','Yes, Rixobyte can review and improve your existing website. You can discuss whether updating or rebuilding it best suits your needs.'],
@@ -170,7 +170,7 @@
     $('#rb-title').textContent=texts.name; $('.rb-sub').textContent=texts.sub; $('.rb-note').textContent=texts.note;
     $('.rb-close').setAttribute('aria-label',texts.close); launch.setAttribute('aria-label',panel.hidden?texts.open:texts.close);
     $('.rb-send').setAttribute('aria-label',texts.send); $('.rb-sr').textContent=texts.label; input.placeholder=texts.placeholder;
-    $('.rb-contact').textContent=texts.contact+' ↗'; hint.textContent=texts.hint;
+    $('.rb-contact').textContent=texts.contact; hint.textContent=texts.hint;
     $('.rb-topics').replaceChildren(); messages.replaceChildren(); message(texts.welcome);
     texts.topics.forEach(topic=>{const b=document.createElement('button');b.type='button';b.textContent=topic;b.addEventListener('click',()=>submit(topic));$('.rb-topics').append(b);});
   }
@@ -185,7 +185,7 @@
     message('');
     const status=messages.lastElementChild;
     status.classList.add('rb-typing');status.setAttribute('aria-label',lang==='nl'?'Rixo typt…':'Rixo is typing…');
-    status.innerHTML='<span class="rb-spin"><b>R</b></span><span class="rb-typing-text"></span><i></i><i></i><i></i>';status.querySelector('.rb-typing-text').textContent=lang==='nl'?'Rixo typt':'Rixo is typing';
+    status.textContent=lang==='nl'?'Antwoord wordt opgehaald…':'Getting an answer…';
     const requestMessages=[...history,{role:'user',content:text}].slice(-9);
     try {
       await Promise.race([refreshPortfolio(),new Promise(resolve=>setTimeout(resolve,1000))]);
@@ -229,6 +229,5 @@
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.stopPropagation();setOpen(false);}});
   $('.rb-form').addEventListener('submit',e=>{e.preventDefault();submit(input.value);});
   let seen=false;try{seen=sessionStorage.getItem('rb-hint')==='1';}catch(e){}
-  if(!seen)setTimeout(()=>{if(panel.hidden){hint.hidden=false;setTimeout(hideHint,9000);}},3500);
   refreshPortfolio(); translate(); new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
