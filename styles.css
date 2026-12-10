@@ -3073,3 +3073,28 @@ body[data-page] :is(.hero-leaves,.info-nature-leaves){display:none!important}
 
 .art-motorsport { background: #c6ccd0; }
 .art-motorsport .site-window { background: #fff; border: 0; outline: 0; }
+
+/* Readable text and distinct section tones: teacher feedback, December 2026. */
+:root{--muted:#475348}
+body[data-page="home"] :is(.hero,.projects,.agreements,.faq),
+body[data-page="info"] :is(.about-grid,.privacy-section){--section-rgb:244,244,236}
+body[data-page="home"] :is(.process,.maker,.contact),
+body[data-page="info"] .info-details{--section-rgb:213,225,209}
+body[data-page] .real-wallpaper:not(.real-wallpaper-dark)::before{
+ background-image:linear-gradient(90deg,rgba(var(--section-rgb,244,244,236),.97),rgba(var(--section-rgb,244,244,236),.93) 55%,rgba(var(--section-rgb,244,244,236),.86))!important;
+}
+body[data-page] .real-wallpaper-dark::before{
+ background-image:linear-gradient(90deg,rgba(16,41,31,.97),rgba(16,41,31,.94) 55%,rgba(16,41,31,.9))!important;
+}
+body[data-page="home"] :is(.hero,.projects,.process,.agreements,.maker,.faq,.contact),
+body[data-page="info"] :is(.about-grid,.info-details,.privacy-section){color:#202a23}
+body[data-page="home"] :is(.project-description,.project-tag,.project-meta,.process-list p,.agreements-note,.hero-note,.hero-signature,.hero-foot p),
+body[data-page="info"] :is(.about-content p,.info-details dd,.privacy-section p){color:#3e4c40}
+body[data-page="home"] :is(.project-description,.process-list p){font-size:14px}
+body[data-page="home"] .services :is(p,.eyebrow,.service-number,.service-detail),
+body[data-page="info"] .info-vision :is(p,.eyebrow){color:#e4ecdf}
+body[data-page] .site-footer{background:#10291f;color:#f4f4ec}
+body[data-page] .site-footer::before{background-image:none!important;background-color:#10291f!important}
+body[data-page] .site-footer :is(.rix-footer-sub,.rix-footer-registration span,.rix-footer-base,.rix-footer-credit small,.phone-availability){opacity:1;color:#dce7d7}
+body[data-page] .site-footer .rix-footer-base{border-top-color:#54705c}
+body[data-page] .site-footer .rix-footer-col a{color:#f4f4ec}

@@ -99,7 +99,7 @@
     if (heroMain && cur < H * 1.3) {
       const p = clamp(cur / (H * 0.9));
       heroMain.style.transform = 'translate3d(0,' + (cur * 0.22).toFixed(1) + 'px,0)';
-      heroMain.style.opacity = (1 - p * 0.9).toFixed(3);
+      heroMain.style.opacity = '1';
       if (heroVideo) heroVideo.style.transform = 'scale(' + (1 + p * 0.14).toFixed(4) + ') translateZ(0)';
     }
 
@@ -121,7 +121,7 @@
       else {
         el.style.translate = '0 ' + ((1 - e) * 64).toFixed(1) + 'px';
         el.style.scale = (0.9 + 0.1 * e).toFixed(4);
-        el.style.opacity = (0.15 + 0.85 * e).toFixed(3);
+        el.style.opacity = '1';
       }
       if (win) {
         const mid = clamp((H - top) / (H + r.height));
